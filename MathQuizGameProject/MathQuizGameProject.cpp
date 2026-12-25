@@ -59,7 +59,7 @@ enQuestionsLevel ReadQuestionsLevel()
 enOperationType ReadQuestionsOperationType()
 {
 	short OperationType = 0;
-	OperationType = ReadNumber("Enter question Operation:  [1]Add, [2]Sup, [3]Mult, [4]Div, [5]Mix : ", 1, 5);
+	OperationType = ReadNumber("Enter question Operation:  [1]Add, [2]Sub, [3]Mult, [4]Div, [5]Mix : ", 1, 5);
 	return enOperationType(OperationType);
 
 }
@@ -171,7 +171,7 @@ void CorrectTheQuestionAnswer(stQuizz& Quizz, short NumQue)
 		Quizz.QuestionList[NumQue].AnswerResult = false;
 		Quizz.NumberOfWrongAnswers++;
 
-		cout << "Wrong Answers ! \n";
+		cout << "Wrong Answer!\n";
 		cout << "The Correct Answer is : " << Quizz.QuestionList[NumQue].CorrectAnswer;
 		cout << endl;
 	}
@@ -179,7 +179,7 @@ void CorrectTheQuestionAnswer(stQuizz& Quizz, short NumQue)
 	{
 		Quizz.QuestionList[NumQue].AnswerResult = true;
 		Quizz.NumberOfRightAnswers++;
-		cout << "Right Answers \n";
+		cout << "Right Answer!\n";
 		cout << "\n";
 	}
 	// باقي الوان الشاشة
@@ -193,7 +193,7 @@ void AskAndCorrectQuestionListAnswers(stQuizz& Quizz)
 		Quizz.QuestionList[i].PlayerAnswer = ReadQuestionAnswer();
 		CorrectTheQuestionAnswer(Quizz, i);
 	}
-	if (Quizz.NumberOfRightAnswers >= Quizz.NumberOfRightAnswers)
+	if (Quizz.NumberOfRightAnswers >= Quizz.NumberOfWrongAnswers)
 	{
 		Quizz.isPass = true;
 	}
@@ -201,7 +201,6 @@ void AskAndCorrectQuestionListAnswers(stQuizz& Quizz)
 	{
 		Quizz.isPass = false;
 	}
-	//Quizz.isPass = (Quizz.NumberOfRightAnswers >= Quizz.NumberOfRightAnswers);
 }
 string GetFinalResultsText(bool Pass)
 {
@@ -219,7 +218,7 @@ void PrintQuizzResults(stQuizz Quizz)
 {
 	cout << "\n";
 	cout << "__________________________________________\n";
-	cout << " Final Resutls is " << GetFinalResultsText(Quizz.isPass);
+	cout << " Final Results is " << GetFinalResultsText(Quizz.isPass);
 	cout << "\n__________________________________________\n";
 
 	cout << "Number of Questions: " << Quizz.NumberOfQuestions << endl;
